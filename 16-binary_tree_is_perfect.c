@@ -1,7 +1,6 @@
 #include "binary_trees.h"
 #include <stdio.h>
 
-
 /**
  * binary_tree_height - measures the height of a binary tree
  * @tree: pointer to the root node of the tree to measure the height
@@ -40,48 +39,23 @@ size_t binary_tree_height(const binary_tree_t *tree)
 }
 
 /**
-* binary_tree_is_full - function that checks if a binary tree is full.
+* binary_tree_is_perfect - this function checks whether the tree is perfect.
 *
-* @tree: pointer to a node to check from.
+* @tree: address of tree.
 *
-* Return: full (1), not-full (0).
+* Return: perfect (1), else (0).
 */
-int binary_tree_is_full(const binary_tree_t *tree)
-{
-	int left;
-	int right;
-
-	if (tree == NULL)
-		return (0);
-
-	if (tree->left == NULL && tree->right == NULL)
-		return (1);
-
-	left = binary_tree_is_full(tree->left);
-	right = binary_tree_is_full(tree->right);
-
-	return (left && right);
-}
-
-/**
-*
-*
-*/
-
 int binary_tree_is_perfect(const binary_tree_t *tree)
-{ 
+{
 	int left_perfect;
 	int right_perfect;
 	int left_height;
 	int right_height;
 
-	if (tree == NULL) 
-		return 0;
-	
-
-
+	if (tree == NULL)
+		return (0);
 	if (tree->left == NULL && tree->right == NULL)
-		return 1;
+		return (1);
 
 	left_perfect = binary_tree_is_perfect(tree->left);
 	right_perfect = binary_tree_is_perfect(tree->right);
@@ -93,7 +67,7 @@ int binary_tree_is_perfect(const binary_tree_t *tree)
 
 
 	if (left_height != right_height)
-		return 0;
+		return (0);
 
 	return (left_perfect && right_perfect);
 }
