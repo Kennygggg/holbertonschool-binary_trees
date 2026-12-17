@@ -90,11 +90,6 @@ int binary_tree_is_perfect(const binary_tree_t *tree)
 	right_height = binary_tree_height(tree->right);
 
 
-	printf("left_height: %d\n", left_height);
-	printf("right_height: %d\n", right_height);
-	printf("===================================\n");
-	printf("left_full: %d\n", left_full);
-	printf("right_full %d\n", right_full);
 
 	if (left_height != right_height)
 		return 0;
