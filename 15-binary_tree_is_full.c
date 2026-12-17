@@ -1,4 +1,5 @@
 #include "binary_trees.h"
+#include <stdio.h>
 
 /**
 * binary_tree_is_leaf - This function checks whether a node is a leaf or not.
@@ -85,6 +86,10 @@ int binary_tree_is_full(const binary_tree_t *tree)
 		if (tree->right != NULL)
 			children_count += binary_tree_is_leaf(tree->right);
 	}
+
+	printf("number of children: %d\n", children_count);
+	printf("total count: %d\n", total_count);
+	printf("height: %d\n\n", height);
 
 	if (children_count != total_count)
 		return (0);
