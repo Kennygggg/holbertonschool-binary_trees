@@ -1,7 +1,12 @@
 #include "binary_trees.h"
 
 /**
+* binary_tree_uncle - this is a function to find the uncle of the node
+* the parent's sibling.
 *
+* @node: the nephew node.
+*
+* Return: returns the uncle's n value if any.
 */
 
 binary_tree_t *binary_tree_uncle(binary_tree_t *node)
@@ -20,6 +25,9 @@ binary_tree_t *binary_tree_uncle(binary_tree_t *node)
 		return (NULL);
 
 	grandparent = parent->parent;
+
+	if (grandparent->left == NULL || grandparent->right == NULL)
+		return (NULL);
 
 	left_child = grandparent->left;
 	right_child = grandparent->right;
