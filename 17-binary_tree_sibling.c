@@ -26,7 +26,7 @@ binary_tree_t *binary_tree_sibling(binary_tree_t *node)
 		return (NULL);
 
 	right_child = parent->right;
-	left_child = parent->right;
+	left_child = parent->left;
 
 	if (right_child == node)
 		return (left_child);
