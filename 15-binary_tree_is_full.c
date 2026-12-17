@@ -66,33 +66,17 @@ size_t binary_tree_height(const binary_tree_t *tree)
 */
 int binary_tree_is_full(const binary_tree_t *tree)
 {
-	int height;
-	int children_count;
-	int total_count;
-
-	children_count = 0;
+	int left;
+	int right;
 
 	if (tree == NULL)
 		return (0);
 
-	height = binary_tree_height(tree);
-
-	total_count = height * 2;
-
-	if (tree != NULL)
-	{
-		if (tree->left != NULL)
-			children_count += binary_tree_is_leaf(tree->left);
-		if (tree->right != NULL)
-			children_count += binary_tree_is_leaf(tree->right);
-	}
-
-	printf("number of children: %d\n", children_count);
-	printf("total count: %d\n", total_count);
-	printf("height: %d\n\n", height);
-
-	if (children_count != total_count)
-		return (0);
-	else
+	if (tree->left == NULL && tree->right == NULL)
 		return (1);
+
+	left = binary_tree_is_full(tree->left);
+	right = binary_tree_is_full(tree->right);
+
+	return (left && right);
 }
