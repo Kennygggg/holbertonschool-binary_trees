@@ -2,9 +2,11 @@
 #include <stddef.h>
 
 /**
+* binary_tree_size - this function counts the amount of nodes of the tree.
 *
+* @tree: the tree to count.
 *
-*
+* Return: returns the count.
 */
 
 size_t binary_tree_size(const binary_tree_t *tree)
