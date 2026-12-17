@@ -70,8 +70,8 @@ int binary_tree_is_full(const binary_tree_t *tree)
 
 int binary_tree_is_perfect(const binary_tree_t *tree)
 { 
-	int left_full;
-	int right_full;
+	int left_perfect;
+	int right_perfect;
 	int left_height;
 	int right_height;
 
@@ -83,16 +83,17 @@ int binary_tree_is_perfect(const binary_tree_t *tree)
 	if (tree->left == NULL && tree->right == NULL)
 		return 1;
 
-	left_full = binary_tree_is_full(tree->left);
-	right_full = binary_tree_is_full(tree->right);
+	left_perfect = binary_tree_is_perfect(tree->left);
+	right_perfect = binary_tree_is_perfect(tree->right);
 
 	left_height = binary_tree_height(tree->left);
 	right_height = binary_tree_height(tree->right);
 
 
 
+
 	if (left_height != right_height)
 		return 0;
 
-	return (left_full && right_full);
+	return (left_perfect && right_perfect);
 }
